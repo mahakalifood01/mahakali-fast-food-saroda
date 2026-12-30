@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="gu">
-<meta name="b0e704368fb5e979caba10c087a11ff6ef9f6e68" content="b0e704368fb5e979caba10c087a11ff6ef9f6e68" /><head>
+<head>
   <meta charset="utf-8" />
+  <meta name="b0e704368fb5e979caba10c087a11ff6ef9f6e68" content="b0e704368fb5e979caba10c087a11ff6ef9f6e68" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mahakali Fast Food Saroda | Menu & WhatsApp Order</title>
   <meta name="description" content="Mahakali Fast Food Saroda (Motovas, Saroda) - Sandwiches, Burgers, French Fries, Veg Momos & Thepla. Home delivery 8:00 PM to 3:00 AM. Order on WhatsApp or call 9316317059." />
@@ -15,6 +16,8 @@
       "@context": "https://schema.org",
       "@type": "Restaurant",
       "name": "Mahakali Fast Food Saroda",
+      "url": "https://mahakalifood01.github.io/mahakali-fast-food-saroda/",
+      "priceRange": "₹50-₹130",
       "servesCuisine": ["Fast Food", "Gujarati", "Street Food"],
       "telephone": "+91-9316317059",
       "openingHours": "Mo-Su 20:00-03:00",
@@ -40,7 +43,7 @@
       --border: #44291e;
       --ok: #25d366;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
@@ -481,6 +484,16 @@
     if (savedCust.phone) document.getElementById("custPhone").value = savedCust.phone;
     if (savedCust.address) document.getElementById("custAddress").value = savedCust.address;
 
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
     function saveState() {
       localStorage.setItem("mff_cart", JSON.stringify(cart));
       localStorage.setItem("mff_orders", JSON.stringify(orders));
@@ -493,13 +506,16 @@
       saveState();
       renderMenu();
       updateCartUI();
+      if (document.getElementById("cartModal").classList.contains("open")) {
+        renderCartModal();
+      }
     }
 
     function renderTabs() {
       const tabs = document.getElementById("categoryTabs");
       const list = [{ id: "all", label: "All Items" }, ...MENU.map(c => ({ id: c.id, label: c.title.split(" (")[0] }))];
       tabs.innerHTML = list.map(t =>
-        `<button type="button" class="tab ${activeCat === t.id ? "active" : ""}" onclick="setCat('${t.id}')">${t.label}</button>`
+        `<button type="button" class="tab ${activeCat === t.id ? "active" : ""}" onclick="setCat('${t.id}')">${escapeHtml(t.label)}</button>`
       ).join("");
     }
 
@@ -521,7 +537,7 @@
         );
         if (!items.length) return;
 
-        html += `<h2 class="section-title"><span>${cat.title}</span></h2><div class="menu-grid">`;
+        html += `<h2 class="section-title"><span>${escapeHtml(cat.title)}</span></h2><div class="menu-grid">`;
         html += items.map(it => {
           const qty = cart[it.id] || 0;
           const control = qty
@@ -534,8 +550,8 @@
           return `
             <article class="card">
               <div>
-                <div class="item-name">${it.name}</div>
-                <div class="item-gu">${it.gu}</div>
+                <div class="item-name">${escapeHtml(it.name)}</div>
+                <div class="item-gu">${escapeHtml(it.gu)}</div>
               </div>
               <div class="card-foot">
                 <span class="price">₹${it.price}</span>
@@ -570,7 +586,7 @@
       document.getElementById("cartBar").classList.toggle("empty", count === 0);
     }
 
-    function openCartModal() {
+    function renderCartModal() {
       const { entries } = getCartSummary();
       const box = document.getElementById("cartItemsList");
       if (!entries.length) {
@@ -579,19 +595,23 @@
         box.innerHTML = entries.map(e => `
           <div class="cart-row">
             <div>
-              <strong>${e.name}</strong><br>
+              <strong>${escapeHtml(e.name)}</strong><br>
               <small>₹${e.price} × ${e.qty}</small>
             </div>
             <div class="qty-box">
-              <button class="qty-btn" type="button" onclick="addQty('${e.id}', -1);openCartModal();">-</button>
+              <button class="qty-btn" type="button" onclick="addQty('${e.id}', -1)">-</button>
               <span class="qty-num">${e.qty}</span>
-              <button class="qty-btn" type="button" onclick="addQty('${e.id}', 1);openCartModal();">+</button>
+              <button class="qty-btn" type="button" onclick="addQty('${e.id}', 1)">+</button>
               <strong style="margin-left:6px;">₹${e.lineTotal}</strong>
             </div>
           </div>
         `).join("");
       }
       updateCartUI();
+    }
+
+    function openCartModal() {
+      renderCartModal();
       document.getElementById("cartModal").classList.add("open");
     }
 
@@ -602,9 +622,9 @@
       } else {
         box.innerHTML = orders.slice().reverse().map(o => `
           <div class="history-item">
-            <strong>₹${o.total}</strong> • <small>${o.time}</small><br>
-            <span>${o.name} (${o.phone})</span><br>
-            <small>${o.itemsText}</small>
+            <strong>₹${escapeHtml(o.total)}</strong> • <small>${escapeHtml(o.time)}</small><br>
+            <span>${escapeHtml(o.name)} (${escapeHtml(o.phone)})</span><br>
+            <small>${escapeHtml(o.itemsText)}</small>
           </div>
         `).join("");
       }
@@ -614,6 +634,17 @@
     function closeModal(id) {
       document.getElementById(id).classList.remove("open");
     }
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+      }
+    });
 
     function fetchLocation() {
       const status = document.getElementById("locStatus");
@@ -663,6 +694,9 @@
         `*Total Amount: ₹${total}*`
       ].join("\n");
 
+      const waUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      const win = window.open(waUrl, "_blank", "noopener");
+
       orders.push({
         name,
         phone,
@@ -676,8 +710,9 @@
       updateCartUI();
       closeModal("cartModal");
 
-      const waUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, "_blank", "noopener");
+      if (!win) {
+        alert("Popup block ho gaya tha — WhatsApp link open karein ya My Orders se check karein.");
+      }
     }
 
     document.getElementById("searchInput").addEventListener("input", renderMenu);
