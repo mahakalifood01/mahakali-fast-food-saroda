@@ -6,7 +6,7 @@
   <title>Mahakali Fast Food Saroda | Menu & WhatsApp Order</title>
   <meta name="description" content="Mahakali Fast Food Saroda (Motovas, Saroda) - Sandwiches, Burgers, French Fries, Veg Momos & Thepla. Home delivery 8:00 PM to 3:00 AM. Order on WhatsApp or call 9316317059." />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://thakor-arjun.github.io/mahakali-fast-food-saroda/" />
+  <link rel="canonical" href="https://mahakalifood01.github.io/mahakali-fast-food-saroda/" />
   <meta property="og:title" content="Mahakali Fast Food Saroda" />
   <meta property="og:description" content="Motovas, Saroda • Home Delivery 8:00 PM – 3:00 AM • Call/WhatsApp 9316317059" />
   <meta property="og:type" content="restaurant" />
@@ -226,7 +226,7 @@
       left: 50%;
       bottom: 66px;
       transform: translateX(-50%);
-      width: min(940px, calc(100% - 24px));
+      width: min(640px, calc(100% - 24px));
       z-index: 45;
       background: var(--cream);
       color: #22130c;
@@ -239,6 +239,7 @@
       gap: 12px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
+    .cart-bar.empty { display: none; }
     .cart-total { font-weight: 900; font-size: 16px; }
     .cart-sub { font-size: 12px; color: #6c4f41; }
 
@@ -260,6 +261,11 @@
       text-decoration: none; padding: 4px;
     }
     .nav-btn.active { color: var(--accent); }
+    @media (min-width: 769px) {
+      .bottom-nav { display: none; }
+      .cart-bar { bottom: 18px; }
+      body { padding-bottom: 84px; }
+    }
 
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 60;
@@ -346,7 +352,7 @@
     </section>
   </main>
 
-  <div class="cart-bar" id="cartBar">
+  <div class="cart-bar empty" id="cartBar">
     <div>
       <div class="cart-total">Cart total: ₹<span id="barTotal">0</span></div>
       <div class="cart-sub" id="barSub">Add items to start your order</div>
@@ -361,7 +367,6 @@
     <button class="nav-btn" type="button" onclick="openCartModal()">Cart</button>
   </nav>
 
-  <!-- Cart & Checkout Modal -->
   <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-label="Cart and Checkout">
     <div class="modal">
       <div class="modal-head">
@@ -399,7 +404,6 @@
     </div>
   </div>
 
-  <!-- Orders History Modal -->
   <div class="modal-backdrop" id="ordersModal" role="dialog" aria-modal="true" aria-label="My Orders">
     <div class="modal">
       <div class="modal-head">
@@ -563,6 +567,7 @@
       document.getElementById("topCartCount").textContent = count;
       document.getElementById("ordersCount").textContent = orders.length;
       document.getElementById("barSub").textContent = count ? `${count} item(s) selected` : "Add items to start your order";
+      document.getElementById("cartBar").classList.toggle("empty", count === 0);
     }
 
     function openCartModal() {
