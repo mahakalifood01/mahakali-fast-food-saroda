@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thakor-arjun.github.io/mahakali-fast-food-saroda/sitemap.xml
