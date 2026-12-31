@@ -97,7 +97,17 @@
     }
     .brand-title { font-weight: 800; font-size: 16px; line-height: 1.1; }
     .brand-sub { font-size: 12px; color: var(--muted); }
-    .top-actions { display: flex; gap: 8px; }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .view-badge {
+      background: var(--surface);
+      color: var(--accent-2);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
     .chip-btn {
       background: var(--card);
       color: var(--text);
@@ -347,8 +357,8 @@
 <body>
   <div class="web-promo-bar">
     <span>કોઈને વેબસાઈટ બનાવવી હોય તો સંપર્ક કરો:</span>
-  <a href="tel:+919662483063">9662483063</a>
-</div>
+    <a href="tel:+919662483063">9662483063</a>
+  </div>
   <div class="topbar">
     <div class="brand">
       <span class="brand-mark">MFF</span>
@@ -358,6 +368,7 @@
       </div>
     </div>
     <div class="top-actions">
+      <span id="view-count" class="view-badge" title="Total page views">Views: --</span>
       <button class="chip-btn" type="button" onclick="openOrdersModal()">My Orders (<span id="ordersCount">0</span>)</button>
       <button class="chip-btn accent" type="button" onclick="openCartModal()">Cart (<span id="topCartCount">0</span>)</button>
     </div>
@@ -398,8 +409,8 @@
   </main>
 
   <footer class="site-owner-footer">
-ઠાકોર અર્જુન • વેબસાઈટ બનાવવી હોય તો સંપર્ક કરો: <a href="tel:+919662483063">9662483063</a>
-</footer>
+    ઠાકોર અર્જુન • વેબસાઈટ બનાવવી હોય તો સંપર્ક કરો: <a href="tel:+919662483063">9662483063</a>
+  </footer>
 
   <div class="cart-bar empty" id="cartBar">
     <div>
@@ -761,10 +772,78 @@
       }
     }
 
+    // View Counter (1 increment per session; uses Supabase if configured, else local fallback)
+    const SUPABASE_URL = "YOUR_SUPABASE_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const SITE_STAT_ID = "mahakali-saroda";
+
+    function renderViews(num) {
+      const el = document.getElementById("view-count");
+      if (el) el.textContent = `Views: ${Number(num || 0).toLocaleString("en-IN")}`;
+    }
+
+    async function initViewCounter() {
+      const alreadyCounted = sessionStorage.getItem("mff_counted_view") === "1";
+      const hasSupabase =
+        SUPABASE_URL &&
+        SUPABASE_ANON_KEY &&
+        !SUPABASE_URL.includes("YOUR_SUPABASE_URL") &&
+        !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
+
+      if (!hasSupabase) {
+        let localViews = Number(localStorage.getItem("mff_local_views") || "0");
+        if (!alreadyCounted) {
+          localViews += 1;
+          localStorage.setItem("mff_local_views", String(localViews));
+          sessionStorage.setItem("mff_counted_view", "1");
+        }
+        renderViews(localViews);
+        return;
+      }
+
+      try {
+        const headers = {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          "Content-Type": "application/json",
+          Prefer: "return=representation"
+        };
+
+        const getRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/site_stats?id=eq.${encodeURIComponent(SITE_STAT_ID)}&select=views`,
+          { headers }
+        );
+        const rows = getRes.ok ? await getRes.json() : [];
+        let views = rows.length ? Number(rows[0].views || 0) : 0;
+
+        if (!alreadyCounted) {
+          views += 1;
+          if (rows.length) {
+            await fetch(
+              `${SUPABASE_URL}/rest/v1/site_stats?id=eq.${encodeURIComponent(SITE_STAT_ID)}`,
+              { method: "PATCH", headers, body: JSON.stringify({ views }) }
+            );
+          } else {
+            await fetch(`${SUPABASE_URL}/rest/v1/site_stats`, {
+              method: "POST",
+              headers,
+              body: JSON.stringify({ id: SITE_STAT_ID, views })
+            });
+          }
+          sessionStorage.setItem("mff_counted_view", "1");
+        }
+        renderViews(views);
+      } catch {
+        const fallback = Number(localStorage.getItem("mff_local_views") || "0");
+        renderViews(fallback);
+      }
+    }
+
     document.getElementById("searchInput").addEventListener("input", renderMenu);
     renderTabs();
     renderMenu();
     updateCartUI();
+    initViewCounter();
   </script><script>
 (function(abdc){
 var d = document,
