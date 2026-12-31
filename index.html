@@ -52,6 +52,27 @@
       color: var(--text);
       padding-bottom: 132px;
     }
+    .web-promo-bar {
+      background: linear-gradient(90deg, #ffb000, #ff6a1a);
+      color: #170e0a;
+      padding: 10px 14px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    .web-promo-bar a {
+      background: #170e0a;
+      color: #fff7ef;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 900;
+    }
     .topbar {
       position: sticky;
       top: 0;
@@ -224,6 +245,23 @@
     }
     .info-box strong { color: var(--text); }
 
+    .site-owner-footer {
+      max-width: 1040px;
+      margin: 18px auto 12px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .site-owner-footer a {
+      color: var(--accent-2);
+      text-decoration: none;
+    }
+
     .cart-bar {
       position: fixed;
       left: 50%;
@@ -307,6 +345,11 @@
   </style>
 </head>
 <body>
+  <div class="web-promo-bar">
+    <span>Agar kisi ki website banani ho to contact kijiye:</span>
+    <a href="tel:+919662483063">9662483063</a>
+  </div>
+
   <div class="topbar">
     <div class="brand">
       <span class="brand-mark">MFF</span>
@@ -354,6 +397,10 @@
       <p style="margin-bottom:0;">Note: WhatsApp checkout opens WhatsApp with your filled order details and GPS link so you can confirm and tap Send.</p>
     </section>
   </main>
+
+  <footer class="site-owner-footer">
+    Owner: Dilip Thakor • Website banani ho to contact: <a href="tel:+919662483063">9662483063</a>
+  </footer>
 
   <div class="cart-bar empty" id="cartBar">
     <div>
