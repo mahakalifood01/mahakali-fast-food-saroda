@@ -123,29 +123,28 @@
 
     .wrap { max-width: 1040px; margin: 0 auto; padding: 16px; }
     .hero {
-      background: linear-gradient(125deg, #ffe7cf 0%, #ffd2a8 52%, #ffbe85 100%);
-      color: #24120a;
-      border: 1px solid #f0b887;
-      border-radius: 20px;
+      background: linear-gradient(135deg, #3a1d12, #1d110c);
+      border: 1px solid var(--border);
+      border-radius: 18px;
       padding: 24px;
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.4fr 1fr;
       gap: 18px;
       align-items: center;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
     @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
     .pill {
       display: inline-block;
-      background: #24120a;
-      color: #ffb000;
-      padding: 5px 12px;
+      background: rgba(255, 106, 26, 0.18);
+      color: #ffbe8e;
+      border: 1px solid rgba(255, 106, 26, 0.45);
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
     }
-    h1 { margin: 10px 0 6px; font-size: clamp(26px, 5vw, 40px); line-height: 1.08; color: #1c0e08; }
-    .hero p { color: #4b2d1f; margin: 0 0 14px; font-size: 14px; font-weight: 500; }
+    h1 { margin: 10px 0 6px; font-size: clamp(26px, 5vw, 40px); line-height: 1.12; }
+    .hero p { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
       border: 0;
@@ -161,66 +160,18 @@
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-wa { background: var(--ok); color: #072011; }
-    .btn-ghost { background: #24120a; color: #fff7ef; }
-
-    .banner-showcase {
-      background: #fff8f2;
-      border: 1px solid #f2cfb2;
-      border-radius: 16px;
-      padding: 12px;
-      display: grid;
-      gap: 10px;
-    }
-    .banner-img {
-      width: 100%;
-      height: 185px;
-      object-fit: cover;
-      border-radius: 12px;
-      display: block;
-      background: #f5e2d0;
-    }
+    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
     .hero-card {
       background: var(--cream);
       color: #24140d;
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .hero-card h2 { margin: 0 0 4px; font-size: 16px; }
-    .hero-card p { margin: 2px 0; color: #5b4337; font-size: 12px; }
-
-    .category-strip {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-    }
-    .cat-tile {
-      background: var(--cream);
-      color: #22130c;
-      border: 2px solid transparent;
       border-radius: 14px;
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      text-align: left;
+      padding: 16px;
     }
-    .cat-tile.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(255, 106, 26, 0.28); }
-    .cat-tile img {
-      width: 46px;
-      height: 46px;
-      border-radius: 10px;
-      object-fit: cover;
-      flex-shrink: 0;
-      background: #f3e0d0;
-    }
-    .cat-name { font-weight: 900; font-size: 13px; line-height: 1.15; }
-    .cat-sub { font-size: 11px; color: #b83b00; font-weight: 700; }
+    .hero-card h2 { margin: 0 0 6px; font-size: 18px; }
+    .hero-card p { margin: 4px 0; color: #5b4337; font-size: 13px; }
 
     .controls {
-      margin: 16px 0 14px;
+      margin: 18px 0 14px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
@@ -265,36 +216,12 @@
       background: var(--cream);
       color: #22130c;
       border-radius: 14px;
-      padding: 12px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-    }
-    .thumb-wrap {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #ead5c3;
-      height: 135px;
-    }
-    .food-thumb {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .photo-tag {
-      position: absolute;
-      left: 8px;
-      bottom: 8px;
-      background: rgba(23, 14, 10, 0.82);
-      color: #ffb000;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 999px;
     }
     .item-name { font-weight: 800; font-size: 16px; }
     .item-gu { color: #6c4f41; font-size: 13px; margin-top: 2px; }
@@ -340,7 +267,10 @@
       font-weight: 700;
       color: var(--muted);
     }
-    .site-owner-footer a { color: var(--accent-2); text-decoration: none; }
+    .site-owner-footer a {
+      color: var(--accent-2);
+      text-decoration: none;
+    }
 
     .cart-bar {
       position: fixed;
@@ -447,26 +377,23 @@
   <main class="wrap">
     <section class="hero" id="homeSection">
       <div>
-        <span class="pill">GOOD FOOD • GOOD MOOD</span>
+        <span class="pill">OPEN NOW • Home Delivery Available</span>
         <h1>Mahakali Fast Food Saroda</h1>
         <p>Fresh Sandwiches, Burgers, French Fries, Veg Momos &amp; Butter Thepla in Motovas, Saroda. Add items and send order directly to WhatsApp with your location.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#menuSection">Order Now →</a>
+          <a class="btn btn-primary" href="#menuSection">Order Now</a>
           <a class="btn btn-wa" href="https://wa.me/919316317059?text=Hello%20Mahakali%20Fast%20Food%20Saroda%2C%20menu%20chahiye." target="_blank" rel="noopener">WhatsApp</a>
           <a class="btn btn-ghost" href="tel:+919316317059">Call 9316317059</a>
         </div>
       </div>
-      <div class="banner-showcase">
-        <img id="heroBannerImg" class="banner-img" alt="Mahakali Fast Food Banner" />
-        <div class="hero-card">
-          <h2>Owner: Dilip Thakor</h2>
-          <p><strong>Address:</strong> Motovas, Saroda • <strong>Timings:</strong> 8:00 PM – 3:00 AM</p>
-          <p><strong>Phone:</strong> 9316317059 • <strong>Checkout:</strong> Click-to-send WhatsApp</p>
-        </div>
+      <div class="hero-card">
+        <h2>Owner: Dilip Thakor</h2>
+        <p><strong>Address:</strong> Motovas, Saroda</p>
+        <p><strong>Timings:</strong> 8:00 PM – 3:00 AM</p>
+        <p><strong>Phone:</strong> 9316317059</p>
+        <p><strong>Checkout:</strong> Click-to-send WhatsApp (Free, no login needed)</p>
       </div>
     </section>
-
-    <div class="category-strip" id="categoryStrip"></div>
 
     <div class="controls" id="menuSection">
       <input id="searchInput" class="search" type="search" placeholder="Search Burger, Sandwich, Fries, Momos, Thepla..." />
@@ -477,7 +404,7 @@
 
     <section class="info-box" id="infoSection">
       <p><strong>Mahakali Fast Food Saroda</strong> — Motovas, Saroda • Home Delivery: 8:00 PM to 3:00 AM • Contact: <a href="tel:+919316317059" style="color:var(--accent-2);">9316317059</a></p>
-      <p style="margin-bottom:0;">Tip: Real item photos ke liye repo mein <code>./images/</code> folder banakar har item ka JPG rakhein (jaise <code>thepla-plain.jpg</code>, <code>thepla-butter.jpg</code>, <code>fries-salted.jpg</code>, <code>fries-mayo-cheese.jpg</code>).</p>
+      <p style="margin-bottom:0;">Note: WhatsApp checkout opens WhatsApp with your filled order details and GPS link so you can confirm and tap Send.</p>
     </section>
   </main>
 
@@ -549,110 +476,65 @@
 
   <script>
     const OWNER_WHATSAPP = "919316317059";
-
-    // Clean placeholder card (no wrong samosa photo) if local ./images/*.jpg is not uploaded yet
-    function makePlaceholder(label) {
-      const safe = String(label || "Food").replace(/[<>&"]/g, "");
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="#f3e2d3"/><rect x="18" y="18" width="364" height="224" rx="14" fill="#fff7ef" stroke="#d8b89c" stroke-width="3"/><text x="200" y="122" text-anchor="middle" fill="#6b3410" font-family="system-ui,sans-serif" font-size="22" font-weight="800">${safe}</text><text x="200" y="154" text-anchor="middle" fill="#b83b00" font-family="system-ui,sans-serif" font-size="14" font-weight="700">Add ./images/ photo</text></svg>`;
-      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-    }
-
-    const HERO_BANNER_IMG = "./images/banner-fastfood.jpg";
-    const HERO_FALLBACK = "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=80";
-
     const MENU = [
       {
         id: "sandwiches",
         title: "Sandwiches (સેન્ડવીચ)",
-        thumb: "./images/cat-sandwich.jpg",
-        fallback: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80",
         items: [
-          { id: "sw-schezwan", name: "Schezwan Sandwich", gu: "સેઝવાન સેન્ડવીચ", price: 120, img: "./images/sw-schezwan.jpg" },
-          { id: "sw-delight", name: "Delight Sandwich", gu: "ડીલાઈટ સેન્ડવીચ", price: 120, img: "./images/sw-delight.jpg" },
-          { id: "sw-corn", name: "Sweet Corn Sandwich", gu: "સ્વીટ કોર્ન સેન્ડવીચ", price: 130, img: "./images/sw-corn.jpg" },
-          { id: "sw-peri", name: "Peri Peri Sandwich", gu: "પેરી પેરી સેન્ડવીચ", price: 130, img: "./images/sw-peri.jpg" },
-          { id: "sw-makhani", name: "Makhani Sandwich", gu: "મખની સેન્ડવીચ", price: 130, img: "./images/sw-makhani.jpg" },
-          { id: "sw-tandoori", name: "Tandoori Sandwich", gu: "તંદુરી સેન્ડવીચ", price: 130, img: "./images/sw-tandoori.jpg" },
-          { id: "sw-cheese", name: "Cheese Grill Sandwich", gu: "ચીઝગ્રીલ સેન્ડવીચ", price: 100, img: "./images/sw-cheese.jpg" }
+          { id: "sw-schezwan", name: "Schezwan Sandwich", gu: "સેઝવાન સેન્ડવીચ", price: 120 },
+          { id: "sw-delight", name: "Delight Sandwich", gu: "ડીલાઈટ સેન્ડવીચ", price: 120 },
+          { id: "sw-corn", name: "Sweet Corn Sandwich", gu: "સ્વીટ કોર્ન સેન્ડવીચ", price: 130 },
+          { id: "sw-peri", name: "Peri Peri Sandwich", gu: "પેરી પેરી સેન્ડવીચ", price: 130 },
+          { id: "sw-makhani", name: "Makhani Sandwich", gu: "મખની સેન્ડવીચ", price: 130 },
+          { id: "sw-tandoori", name: "Tandoori Sandwich", gu: "તંદુરી સેન્ડવીચ", price: 130 },
+          { id: "sw-cheese", name: "Cheese Grill Sandwich", gu: "ચીઝગ્રીલ સેન્ડવીચ", price: 100 }
         ]
       },
       {
         id: "burgers",
         title: "Burgers (બર્ગર)",
-        thumb: "./images/cat-burger.jpg",
-        fallback: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80",
         items: [
-          { id: "bg-schezwan", name: "Schezwan Burger", gu: "સેઝવાન બર્ગર", price: 70, img: "./images/bg-schezwan.jpg" },
-          { id: "bg-delight", name: "Delight Burger", gu: "ડીલાઈટ બર્ગર", price: 70, img: "./images/bg-delight.jpg" },
-          { id: "bg-aloo", name: "Aloo Tikki Burger", gu: "આલુ ટિક્કી બર્ગર", price: 70, img: "./images/bg-aloo.jpg" },
-          { id: "bg-peri", name: "Peri Peri Burger", gu: "પેરી પેરી બર્ગર", price: 80, img: "./images/bg-peri.jpg" },
-          { id: "bg-tandoori", name: "Tandoori Burger", gu: "તંદુરી બર્ગર", price: 80, img: "./images/bg-tandoori.jpg" },
-          { id: "bg-makhani", name: "Makhani Burger", gu: "મખની બર્ગર", price: 80, img: "./images/bg-makhani.jpg" },
-          { id: "bg-cheese", name: "Cheese Burger", gu: "ચીઝ બર્ગર", price: 80, img: "./images/bg-cheese.jpg" },
-          { id: "bg-double", name: "Double Tikki Burger", gu: "ડબલ ટિક્કી બર્ગર", price: 90, img: "./images/bg-double.jpg" }
+          { id: "bg-schezwan", name: "Schezwan Burger", gu: "સેઝવાન બર્ગર", price: 70 },
+          { id: "bg-delight", name: "Delight Burger", gu: "ડીલાઈટ બર્ગર", price: 70 },
+          { id: "bg-aloo", name: "Aloo Tikki Burger", gu: "આલુ ટિક્કી બર્ગર", price: 70 },
+          { id: "bg-peri", name: "Peri Peri Burger", gu: "પેરી પેરી બર્ગર", price: 80 },
+          { id: "bg-tandoori", name: "Tandoori Burger", gu: "તંદુરી બર્ગર", price: 80 },
+          { id: "bg-makhani", name: "Makhani Burger", gu: "મખની બર્ગર", price: 80 },
+          { id: "bg-cheese", name: "Cheese Burger", gu: "ચીઝ બર્ગર", price: 80 },
+          { id: "bg-double", name: "Double Tikki Burger", gu: "ડબલ ટિક્કી બર્ગર", price: 90 }
         ]
       },
       {
         id: "fries",
         title: "French Fries (ફ્રેન્ચ ફ્રાઈસ)",
-        thumb: "./images/cat-fries.jpg",
-        fallback: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80",
         items: [
-          { id: "fr-salted", name: "Salted French Fries", gu: "સોલ્ટેટ ફ્રેન્ચ ફ્રાઈસ", price: 70, img: "./images/fr-salted.jpg" },
-          { id: "fr-peri", name: "Peri Peri French Fries", gu: "પેરી પેરી ફ્રેન્ચ ફ્રાઈસ", price: 80, img: "./images/fr-peri.jpg" },
-          { id: "fr-mayo", name: "Mayo-Cheese French Fries", gu: "માયો-ચીઝ ફ્રેન્ચ ફ્રાઈસ", price: 100, img: "./images/fr-mayo.jpg" }
+          { id: "fr-salted", name: "Salted French Fries", gu: "સોલ્ટેટ ફ્રેન્ચ ફ્રાઈસ", price: 70 },
+          { id: "fr-peri", name: "Peri Peri French Fries", gu: "પેરી પેરી ફ્રેન્ચ ફ્રાઈસ", price: 80 },
+          { id: "fr-mayo", name: "Mayo-Cheese French Fries", gu: "માયો-ચીઝ ફ્રેન્ચ ફ્રાઈસ", price: 100 }
         ]
       },
       {
         id: "momos",
         title: "Momos (મોમોઝ)",
-        thumb: "./images/cat-momos.jpg",
-        fallback: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=80",
         items: [
-          { id: "mm-veg", name: "Veg Momos (5 pcs)", gu: "વેજ મોમોઝ - ૫ નંગ", price: 80, img: "./images/mm-veg.jpg" }
+          { id: "mm-veg", name: "Veg Momos (5 pcs)", gu: "વેજ મોમોઝ - ૫ નંગ", price: 80 }
         ]
       },
       {
         id: "thepla",
         title: "Thepla (થેપલા)",
-        thumb: "./images/cat-thepla.jpg",
-        fallback: "",
         items: [
-          { id: "th-plain", name: "Thepla (5 pcs)", gu: "થેપલા - ૫ નંગ", price: 50, img: "./images/th-plain.jpg" },
-          { id: "th-butter", name: "Butter Thepla (5 pcs)", gu: "બટર થેપલા - ૫ નંગ", price: 80, img: "./images/th-butter.jpg" }
+          { id: "th-plain", name: "Thepla (5 pcs)", gu: "થેપલા - ૫ નંગ", price: 50 },
+          { id: "th-butter", name: "Butter Thepla (5 pcs)", gu: "બટર થેપલા - ૫ નંગ", price: 80 }
         ]
       }
     ];
 
-    const ALL_ITEMS = MENU.flatMap(c => c.items.map(it => ({ ...it, catFallback: c.fallback })));
+    const ALL_ITEMS = MENU.flatMap(c => c.items);
     let cart = JSON.parse(localStorage.getItem("mff_cart") || "{}");
     let orders = JSON.parse(localStorage.getItem("mff_orders") || "[]");
     let activeCat = "all";
     let gpsLink = "";
-
-    const heroBannerEl = document.getElementById("heroBannerImg");
-    heroBannerEl.src = HERO_BANNER_IMG;
-    heroBannerEl.onerror = () => {
-      if (!heroBannerEl.dataset.fb) {
-        heroBannerEl.dataset.fb = "1";
-        heroBannerEl.src = HERO_FALLBACK;
-      }
-    };
-
-    function onImgErr(imgEl, stage, label, fallbackUrl) {
-      const s = Number(imgEl.dataset.stage || "0");
-      if (s === 0 && fallbackUrl) {
-        imgEl.dataset.stage = "1";
-        imgEl.src = fallbackUrl;
-        return;
-      }
-      if (s < 2) {
-        imgEl.dataset.stage = "2";
-        imgEl.src = makePlaceholder(label);
-        const tag = imgEl.parentElement?.querySelector(".photo-tag");
-        if (tag) tag.textContent = "Photo pending";
-      }
-    }
 
     const savedCust = JSON.parse(localStorage.getItem("mff_customer") || "{}");
     if (savedCust.name) document.getElementById("custName").value = savedCust.name;
@@ -661,7 +543,11 @@
 
     function escapeHtml(value) {
       return String(value ?? "").replace(/[&<>"']/g, ch => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
       }[ch]));
     }
 
@@ -682,23 +568,6 @@
       }
     }
 
-    function renderCategoryStrip() {
-      const strip = document.getElementById("categoryStrip");
-      strip.innerHTML = MENU.map(cat => {
-        const minPrice = Math.min(...cat.items.map(i => i.price));
-        const label = cat.title.split(" (")[0];
-        return `
-          <button type="button" class="cat-tile ${activeCat === cat.id ? "active" : ""}" onclick="setCat('${cat.id}')">
-            <div>
-              <div class="cat-name">${escapeHtml(label)}</div>
-              <div class="cat-sub">₹${minPrice}+</div>
-            </div>
-            <img src="${cat.thumb}" alt="${escapeHtml(label)}" onerror="onImgErr(this, 1, '${escapeHtml(label)}', '${cat.fallback}')" />
-          </button>
-        `;
-      }).join("");
-    }
-
     function renderTabs() {
       const tabs = document.getElementById("categoryTabs");
       const list = [{ id: "all", label: "All Items" }, ...MENU.map(c => ({ id: c.id, label: c.title.split(" (")[0] }))];
@@ -709,7 +578,6 @@
 
     function setCat(id) {
       activeCat = id;
-      renderCategoryStrip();
       renderTabs();
       renderMenu();
     }
@@ -739,11 +607,7 @@
           return `
             <article class="card">
               <div>
-                <div class="thumb-wrap">
-                  <img class="food-thumb" src="${it.img}" alt="${escapeHtml(it.name)}" loading="lazy" onerror="onImgErr(this, 1, '${escapeHtml(it.name)}', '${cat.fallback}')" />
-                  <span class="photo-tag">${escapeHtml(cat.title.split(" (")[0])}</span>
-                </div>
-                <div class="item-name" style="margin-top:8px;">${escapeHtml(it.name)}</div>
+                <div class="item-name">${escapeHtml(it.name)}</div>
                 <div class="item-gu">${escapeHtml(it.gu)}</div>
               </div>
               <div class="card-foot">
@@ -824,7 +688,9 @@
       document.getElementById("ordersModal").classList.add("open");
     }
 
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
 
     document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
       backdrop.addEventListener("click", (e) => {
@@ -889,7 +755,9 @@
       const win = window.open(waUrl, "_blank", "noopener");
 
       orders.push({
-        name, phone, total,
+        name,
+        phone,
+        total,
         time: new Date().toLocaleString("en-IN"),
         itemsText: entries.map(x => `${x.name} x${x.qty}`).join(", ")
       });
@@ -904,6 +772,7 @@
       }
     }
 
+    // View Counter (1 increment per session; uses Supabase if configured, else local fallback)
     const SUPABASE_URL = "YOUR_SUPABASE_URL";
     const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
     const SITE_STAT_ID = "mahakali-saroda";
@@ -916,7 +785,8 @@
     async function initViewCounter() {
       const alreadyCounted = sessionStorage.getItem("mff_counted_view") === "1";
       const hasSupabase =
-        SUPABASE_URL && SUPABASE_ANON_KEY &&
+        SUPABASE_URL &&
+        SUPABASE_ANON_KEY &&
         !SUPABASE_URL.includes("YOUR_SUPABASE_URL") &&
         !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
 
@@ -938,6 +808,7 @@
           "Content-Type": "application/json",
           Prefer: "return=representation"
         };
+
         const getRes = await fetch(
           `${SUPABASE_URL}/rest/v1/site_stats?id=eq.${encodeURIComponent(SITE_STAT_ID)}&select=views`,
           { headers }
@@ -948,12 +819,15 @@
         if (!alreadyCounted) {
           views += 1;
           if (rows.length) {
-            await fetch(`${SUPABASE_URL}/rest/v1/site_stats?id=eq.${encodeURIComponent(SITE_STAT_ID)}`, {
-              method: "PATCH", headers, body: JSON.stringify({ views })
-            });
+            await fetch(
+              `${SUPABASE_URL}/rest/v1/site_stats?id=eq.${encodeURIComponent(SITE_STAT_ID)}`,
+              { method: "PATCH", headers, body: JSON.stringify({ views }) }
+            );
           } else {
             await fetch(`${SUPABASE_URL}/rest/v1/site_stats`, {
-              method: "POST", headers, body: JSON.stringify({ id: SITE_STAT_ID, views })
+              method: "POST",
+              headers,
+              body: JSON.stringify({ id: SITE_STAT_ID, views })
             });
           }
           sessionStorage.setItem("mff_counted_view", "1");
@@ -966,7 +840,6 @@
     }
 
     document.getElementById("searchInput").addEventListener("input", renderMenu);
-    renderCategoryStrip();
     renderTabs();
     renderMenu();
     updateCartUI();
