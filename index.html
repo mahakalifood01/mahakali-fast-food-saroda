@@ -272,13 +272,29 @@
       gap: 10px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
+    .thumb-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ead5c3;
+      height: 135px;
+    }
     .food-thumb {
       width: 100%;
-      height: 135px;
+      height: 100%;
       object-fit: cover;
-      border-radius: 10px;
-      background: #f4e2d2;
       display: block;
+    }
+    .photo-tag {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: rgba(23, 14, 10, 0.82);
+      color: #ffb000;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
     }
     .item-name { font-weight: 800; font-size: 16px; }
     .item-gu { color: #6c4f41; font-size: 13px; margin-top: 2px; }
@@ -324,10 +340,7 @@
       font-weight: 700;
       color: var(--muted);
     }
-    .site-owner-footer a {
-      color: var(--accent-2);
-      text-decoration: none;
-    }
+    .site-owner-footer a { color: var(--accent-2); text-decoration: none; }
 
     .cart-bar {
       position: fixed;
@@ -464,7 +477,7 @@
 
     <section class="info-box" id="infoSection">
       <p><strong>Mahakali Fast Food Saroda</strong> — Motovas, Saroda • Home Delivery: 8:00 PM to 3:00 AM • Contact: <a href="tel:+919316317059" style="color:var(--accent-2);">9316317059</a></p>
-      <p style="margin-bottom:0;">Note: WhatsApp checkout opens WhatsApp with your filled order details and GPS link so you can confirm and tap Send.</p>
+      <p style="margin-bottom:0;">Tip: Real item photos ke liye repo mein <code>./images/</code> folder banakar har item ka JPG rakhein (jaise <code>thepla-plain.jpg</code>, <code>thepla-butter.jpg</code>, <code>fries-salted.jpg</code>, <code>fries-mayo-cheese.jpg</code>).</p>
     </section>
   </main>
 
@@ -537,88 +550,81 @@
   <script>
     const OWNER_WHATSAPP = "919316317059";
 
-    const PHOTO = {
-      banner: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=80",
-      sandwich: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80",
-      grilledSandwich: "https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=700&q=80",
-      cheeseSandwich: "https://images.unsplash.com/photo-1619096252214-ef06c45683e3?auto=format&fit=crop&w=700&q=80",
-      burger: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80",
-      cheeseBurger: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80",
-      doubleBurger: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=700&q=80",
-      fries: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80",
-      periFries: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=700&q=80",
-      momos: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=80",
-      thepla: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80"
-    };
-
-    function handleImgFallback(imgEl, fallbackUrl) {
-      if (!imgEl || imgEl.dataset.fbApplied) return;
-      imgEl.dataset.fbApplied = "1";
-      imgEl.src = fallbackUrl || PHOTO.burger;
+    // Clean placeholder card (no wrong samosa photo) if local ./images/*.jpg is not uploaded yet
+    function makePlaceholder(label) {
+      const safe = String(label || "Food").replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260"><rect width="400" height="260" fill="#f3e2d3"/><rect x="18" y="18" width="364" height="224" rx="14" fill="#fff7ef" stroke="#d8b89c" stroke-width="3"/><text x="200" y="122" text-anchor="middle" fill="#6b3410" font-family="system-ui,sans-serif" font-size="22" font-weight="800">${safe}</text><text x="200" y="154" text-anchor="middle" fill="#b83b00" font-family="system-ui,sans-serif" font-size="14" font-weight="700">Add ./images/ photo</text></svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
 
-    const HERO_BANNER_IMG = PHOTO.banner;
+    const HERO_BANNER_IMG = "./images/banner-fastfood.jpg";
+    const HERO_FALLBACK = "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=80";
 
     const MENU = [
       {
         id: "sandwiches",
         title: "Sandwiches (સેન્ડવીચ)",
-        thumb: PHOTO.sandwich,
+        thumb: "./images/cat-sandwich.jpg",
+        fallback: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80",
         items: [
-          { id: "sw-schezwan", name: "Schezwan Sandwich", gu: "સેઝવાન સેન્ડવીચ", price: 120, img: PHOTO.grilledSandwich },
-          { id: "sw-delight", name: "Delight Sandwich", gu: "ડીલાઈટ સેન્ડવીચ", price: 120, img: PHOTO.sandwich },
-          { id: "sw-corn", name: "Sweet Corn Sandwich", gu: "સ્વીટ કોર્ન સેન્ડવીચ", price: 130, img: PHOTO.cheeseSandwich },
-          { id: "sw-peri", name: "Peri Peri Sandwich", gu: "પેરી પેરી સેન્ડવીચ", price: 130, img: PHOTO.grilledSandwich },
-          { id: "sw-makhani", name: "Makhani Sandwich", gu: "મખની સેન્ડવીચ", price: 130, img: PHOTO.sandwich },
-          { id: "sw-tandoori", name: "Tandoori Sandwich", gu: "તંદુરી સેન્ડવીચ", price: 130, img: PHOTO.grilledSandwich },
-          { id: "sw-cheese", name: "Cheese Grill Sandwich", gu: "ચીઝગ્રીલ સેન્ડવીચ", price: 100, img: PHOTO.cheeseSandwich }
+          { id: "sw-schezwan", name: "Schezwan Sandwich", gu: "સેઝવાન સેન્ડવીચ", price: 120, img: "./images/sw-schezwan.jpg" },
+          { id: "sw-delight", name: "Delight Sandwich", gu: "ડીલાઈટ સેન્ડવીચ", price: 120, img: "./images/sw-delight.jpg" },
+          { id: "sw-corn", name: "Sweet Corn Sandwich", gu: "સ્વીટ કોર્ન સેન્ડવીચ", price: 130, img: "./images/sw-corn.jpg" },
+          { id: "sw-peri", name: "Peri Peri Sandwich", gu: "પેરી પેરી સેન્ડવીચ", price: 130, img: "./images/sw-peri.jpg" },
+          { id: "sw-makhani", name: "Makhani Sandwich", gu: "મખની સેન્ડવીચ", price: 130, img: "./images/sw-makhani.jpg" },
+          { id: "sw-tandoori", name: "Tandoori Sandwich", gu: "તંદુરી સેન્ડવીચ", price: 130, img: "./images/sw-tandoori.jpg" },
+          { id: "sw-cheese", name: "Cheese Grill Sandwich", gu: "ચીઝગ્રીલ સેન્ડવીચ", price: 100, img: "./images/sw-cheese.jpg" }
         ]
       },
       {
         id: "burgers",
         title: "Burgers (બર્ગર)",
-        thumb: PHOTO.burger,
+        thumb: "./images/cat-burger.jpg",
+        fallback: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80",
         items: [
-          { id: "bg-schezwan", name: "Schezwan Burger", gu: "સેઝવાન બર્ગર", price: 70, img: PHOTO.burger },
-          { id: "bg-delight", name: "Delight Burger", gu: "ડીલાઈટ બર્ગર", price: 70, img: PHOTO.cheeseBurger },
-          { id: "bg-aloo", name: "Aloo Tikki Burger", gu: "આલુ ટિક્કી બર્ગર", price: 70, img: PHOTO.burger },
-          { id: "bg-peri", name: "Peri Peri Burger", gu: "પેરી પેરી બર્ગર", price: 80, img: PHOTO.doubleBurger },
-          { id: "bg-tandoori", name: "Tandoori Burger", gu: "તંદુરી બર્ગર", price: 80, img: PHOTO.cheeseBurger },
-          { id: "bg-makhani", name: "Makhani Burger", gu: "મખની બર્ગર", price: 80, img: PHOTO.burger },
-          { id: "bg-cheese", name: "Cheese Burger", gu: "ચીઝ બર્ગર", price: 80, img: PHOTO.cheeseBurger },
-          { id: "bg-double", name: "Double Tikki Burger", gu: "ડબલ ટિક્કી બર્ગર", price: 90, img: PHOTO.doubleBurger }
+          { id: "bg-schezwan", name: "Schezwan Burger", gu: "સેઝવાન બર્ગર", price: 70, img: "./images/bg-schezwan.jpg" },
+          { id: "bg-delight", name: "Delight Burger", gu: "ડીલાઈટ બર્ગર", price: 70, img: "./images/bg-delight.jpg" },
+          { id: "bg-aloo", name: "Aloo Tikki Burger", gu: "આલુ ટિક્કી બર્ગર", price: 70, img: "./images/bg-aloo.jpg" },
+          { id: "bg-peri", name: "Peri Peri Burger", gu: "પેરી પેરી બર્ગર", price: 80, img: "./images/bg-peri.jpg" },
+          { id: "bg-tandoori", name: "Tandoori Burger", gu: "તંદુરી બર્ગર", price: 80, img: "./images/bg-tandoori.jpg" },
+          { id: "bg-makhani", name: "Makhani Burger", gu: "મખની બર્ગર", price: 80, img: "./images/bg-makhani.jpg" },
+          { id: "bg-cheese", name: "Cheese Burger", gu: "ચીઝ બર્ગર", price: 80, img: "./images/bg-cheese.jpg" },
+          { id: "bg-double", name: "Double Tikki Burger", gu: "ડબલ ટિક્કી બર્ગર", price: 90, img: "./images/bg-double.jpg" }
         ]
       },
       {
         id: "fries",
         title: "French Fries (ફ્રેન્ચ ફ્રાઈસ)",
-        thumb: PHOTO.fries,
+        thumb: "./images/cat-fries.jpg",
+        fallback: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80",
         items: [
-          { id: "fr-salted", name: "Salted French Fries", gu: "સોલ્ટેટ ફ્રેન્ચ ફ્રાઈસ", price: 70, img: PHOTO.fries },
-          { id: "fr-peri", name: "Peri Peri French Fries", gu: "પેરી પેરી ફ્રેન્ચ ફ્રાઈસ", price: 80, img: PHOTO.periFries },
-          { id: "fr-mayo", name: "Mayo-Cheese French Fries", gu: "માયો-ચીઝ ફ્રેન્ચ ફ્રાઈસ", price: 100, img: PHOTO.fries }
+          { id: "fr-salted", name: "Salted French Fries", gu: "સોલ્ટેટ ફ્રેન્ચ ફ્રાઈસ", price: 70, img: "./images/fr-salted.jpg" },
+          { id: "fr-peri", name: "Peri Peri French Fries", gu: "પેરી પેરી ફ્રેન્ચ ફ્રાઈસ", price: 80, img: "./images/fr-peri.jpg" },
+          { id: "fr-mayo", name: "Mayo-Cheese French Fries", gu: "માયો-ચીઝ ફ્રેન્ચ ફ્રાઈસ", price: 100, img: "./images/fr-mayo.jpg" }
         ]
       },
       {
         id: "momos",
         title: "Momos (મોમોઝ)",
-        thumb: PHOTO.momos,
+        thumb: "./images/cat-momos.jpg",
+        fallback: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=80",
         items: [
-          { id: "mm-veg", name: "Veg Momos (5 pcs)", gu: "વેજ મોમોઝ - ૫ નંગ", price: 80, img: PHOTO.momos }
+          { id: "mm-veg", name: "Veg Momos (5 pcs)", gu: "વેજ મોમોઝ - ૫ નંગ", price: 80, img: "./images/mm-veg.jpg" }
         ]
       },
       {
         id: "thepla",
         title: "Thepla (થેપલા)",
-        thumb: PHOTO.thepla,
+        thumb: "./images/cat-thepla.jpg",
+        fallback: "",
         items: [
-          { id: "th-plain", name: "Thepla (5 pcs)", gu: "થેપલા - ૫ નંગ", price: 50, img: PHOTO.thepla },
-          { id: "th-butter", name: "Butter Thepla (5 pcs)", gu: "બટર થેપલા - ૫ નંગ", price: 80, img: PHOTO.thepla }
+          { id: "th-plain", name: "Thepla (5 pcs)", gu: "થેપલા - ૫ નંગ", price: 50, img: "./images/th-plain.jpg" },
+          { id: "th-butter", name: "Butter Thepla (5 pcs)", gu: "બટર થેપલા - ૫ નંગ", price: 80, img: "./images/th-butter.jpg" }
         ]
       }
     ];
 
-    const ALL_ITEMS = MENU.flatMap(c => c.items);
+    const ALL_ITEMS = MENU.flatMap(c => c.items.map(it => ({ ...it, catFallback: c.fallback })));
     let cart = JSON.parse(localStorage.getItem("mff_cart") || "{}");
     let orders = JSON.parse(localStorage.getItem("mff_orders") || "[]");
     let activeCat = "all";
@@ -626,7 +632,27 @@
 
     const heroBannerEl = document.getElementById("heroBannerImg");
     heroBannerEl.src = HERO_BANNER_IMG;
-    heroBannerEl.onerror = () => handleImgFallback(heroBannerEl, PHOTO.burger);
+    heroBannerEl.onerror = () => {
+      if (!heroBannerEl.dataset.fb) {
+        heroBannerEl.dataset.fb = "1";
+        heroBannerEl.src = HERO_FALLBACK;
+      }
+    };
+
+    function onImgErr(imgEl, stage, label, fallbackUrl) {
+      const s = Number(imgEl.dataset.stage || "0");
+      if (s === 0 && fallbackUrl) {
+        imgEl.dataset.stage = "1";
+        imgEl.src = fallbackUrl;
+        return;
+      }
+      if (s < 2) {
+        imgEl.dataset.stage = "2";
+        imgEl.src = makePlaceholder(label);
+        const tag = imgEl.parentElement?.querySelector(".photo-tag");
+        if (tag) tag.textContent = "Photo pending";
+      }
+    }
 
     const savedCust = JSON.parse(localStorage.getItem("mff_customer") || "{}");
     if (savedCust.name) document.getElementById("custName").value = savedCust.name;
@@ -635,11 +661,7 @@
 
     function escapeHtml(value) {
       return String(value ?? "").replace(/[&<>"']/g, ch => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[ch]));
     }
 
@@ -671,7 +693,7 @@
               <div class="cat-name">${escapeHtml(label)}</div>
               <div class="cat-sub">₹${minPrice}+</div>
             </div>
-            <img src="${cat.thumb}" alt="${escapeHtml(label)}" onerror="handleImgFallback(this, '${PHOTO.burger}')" />
+            <img src="${cat.thumb}" alt="${escapeHtml(label)}" onerror="onImgErr(this, 1, '${escapeHtml(label)}', '${cat.fallback}')" />
           </button>
         `;
       }).join("");
@@ -717,7 +739,10 @@
           return `
             <article class="card">
               <div>
-                <img class="food-thumb" src="${it.img}" alt="${escapeHtml(it.name)}" loading="lazy" onerror="handleImgFallback(this, '${cat.thumb}')" />
+                <div class="thumb-wrap">
+                  <img class="food-thumb" src="${it.img}" alt="${escapeHtml(it.name)}" loading="lazy" onerror="onImgErr(this, 1, '${escapeHtml(it.name)}', '${cat.fallback}')" />
+                  <span class="photo-tag">${escapeHtml(cat.title.split(" (")[0])}</span>
+                </div>
                 <div class="item-name" style="margin-top:8px;">${escapeHtml(it.name)}</div>
                 <div class="item-gu">${escapeHtml(it.gu)}</div>
               </div>
@@ -799,9 +824,7 @@
       document.getElementById("ordersModal").classList.add("open");
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
       backdrop.addEventListener("click", (e) => {
@@ -866,9 +889,7 @@
       const win = window.open(waUrl, "_blank", "noopener");
 
       orders.push({
-        name,
-        phone,
-        total,
+        name, phone, total,
         time: new Date().toLocaleString("en-IN"),
         itemsText: entries.map(x => `${x.name} x${x.qty}`).join(", ")
       });
@@ -895,8 +916,7 @@
     async function initViewCounter() {
       const alreadyCounted = sessionStorage.getItem("mff_counted_view") === "1";
       const hasSupabase =
-        SUPABASE_URL &&
-        SUPABASE_ANON_KEY &&
+        SUPABASE_URL && SUPABASE_ANON_KEY &&
         !SUPABASE_URL.includes("YOUR_SUPABASE_URL") &&
         !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
 
@@ -918,7 +938,6 @@
           "Content-Type": "application/json",
           Prefer: "return=representation"
         };
-
         const getRes = await fetch(
           `${SUPABASE_URL}/rest/v1/site_stats?id=eq.${encodeURIComponent(SITE_STAT_ID)}&select=views`,
           { headers }
@@ -929,15 +948,12 @@
         if (!alreadyCounted) {
           views += 1;
           if (rows.length) {
-            await fetch(
-              `${SUPABASE_URL}/rest/v1/site_stats?id=eq.${encodeURIComponent(SITE_STAT_ID)}`,
-              { method: "PATCH", headers, body: JSON.stringify({ views }) }
-            );
+            await fetch(`${SUPABASE_URL}/rest/v1/site_stats?id=eq.${encodeURIComponent(SITE_STAT_ID)}`, {
+              method: "PATCH", headers, body: JSON.stringify({ views })
+            });
           } else {
             await fetch(`${SUPABASE_URL}/rest/v1/site_stats`, {
-              method: "POST",
-              headers,
-              body: JSON.stringify({ id: SITE_STAT_ID, views })
+              method: "POST", headers, body: JSON.stringify({ id: SITE_STAT_ID, views })
             });
           }
           sessionStorage.setItem("mff_counted_view", "1");
